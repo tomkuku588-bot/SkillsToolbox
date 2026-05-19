@@ -17,6 +17,7 @@ const files = {
   agreement: read("user-agreement.html"),
   css: read("assets/site.css"),
   js: read("assets/i18n.js"),
+  pagesWorkflow: read(".github/workflows/pages.yml"),
 };
 
 for (const [name, html] of Object.entries({
@@ -47,5 +48,8 @@ assert.match(files.index, /user-agreement\.html/, "index should link to the agre
 assert.match(files.css, /prefers-reduced-motion/, "stylesheet should respect reduced motion");
 assert.match(files.js, /localStorage/, "language choice should persist locally");
 assert.match(files.js, /URLSearchParams/, "language can be selected through the query string");
+assert.match(files.pagesWorkflow, /actions\/upload-pages-artifact@/, "workflow should upload a Pages artifact");
+assert.match(files.pagesWorkflow, /actions\/deploy-pages@/, "workflow should deploy to GitHub Pages");
+assert.match(files.pagesWorkflow, /branches:\s*\[\s*main\s*\]/, "workflow should deploy pushes from main");
 
 console.log("Static legal pages look ready.");
